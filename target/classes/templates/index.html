@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH-STORE | Laboratorio 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .product-card { 
+            transition: transform 0.2s; 
+            border: none; 
+            border-radius: 15px;
+        }
+        .product-card:hover { 
+            transform: scale(1.03); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        .navbar-brand { font-size: 1.5rem; }
+        .card-img-top {
+            height: 200px;
+            object-fit: contain;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-5 shadow sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🛒 TECH-STORE</a>
+            <div class="ms-auto">
+                <a th:href="@{/carrito/ver}" class="btn btn-outline-light position-relative px-4 rounded-pill">
+                    Ver Carrito
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                          th:text="${items != null ? items.size() : 0}">
+                        0
+                    </span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-dark">Catálogo Tecnológico</h1>
+            <p class="lead text-muted">Laboratorio 1 - Desarrollo de Software</p>
+        </header>
+
+        <div th:if="${productos == null or productos.empty}" class="alert alert-warning text-center shadow-sm py-4">
+            <h4 class="alert-heading">¡Ups! No hay productos.</h4>
+            <p>Asegúrate de haber ejecutado los INSERT en MySQL Workbench y que la tabla 'productos' tenga datos.</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            <div class="col" th:each="p : ${productos}">
+                <div class="card h-100 shadow-sm product-card">
+                    <div class="p-3">
+                        <img th:src="${p.imageUrl}" 
+                             class="card-img-top" 
+                             alt="Imagen del producto"
+                             onerror="this.src='https://placehold.co/400x400?text=Imagen+No+Disponible'">
+                    </div>
+                    
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold text-dark" th:text="${p.name}">Nombre</h5>
+                        <p class="card-text text-muted small" th:text="${p.description}">Descripción</p>
+                        <p class="card-text fs-3 fw-bold text-primary mb-0">Q<span th:text="${p.price}">0.00</span></p>
+                        <p class="text-secondary small">Stock disponible: <span th:text="${p.stock}">0</span></p>
+                    </div>
+                    
+                    <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                        <a th:href="@{/carrito/agregar/{id}(id=${p.id})}" 
+                           class="btn btn-primary w-100 rounded-pill fw-bold py-2">
+                            Añadir al Carrito
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-muted py-5 mt-5 border-top">
+        <p>&copy; 2024 Laboratorio 1 - UMG</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

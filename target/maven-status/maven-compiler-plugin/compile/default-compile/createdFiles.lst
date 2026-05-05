@@ -1,0 +1,12 @@
+com\miumg\laboratorio_uno\controller\ProductoController.class
+com\miumg\laboratorio_uno\model\User.class
+com\miumg\laboratorio_uno\LaboratorioUnoApplication.class
+com\miumg\laboratorio_uno\controller\CarritoController.class
+com\miumg\laboratorio_uno\repository\OrderRepository.class
+com\miumg\laboratorio_uno\model\OrderDetail.class
+com\miumg\laboratorio_uno\model\Order.class
+com\miumg\laboratorio_uno\service\CarritoService.class
+com\miumg\laboratorio_uno\repository\UserRepository.class
+com\miumg\laboratorio_uno\repository\ProductRepository.class
+com\miumg\laboratorio_uno\repository\OrderDetailRepository.class
+com\miumg\laboratorio_uno\model\Product.class
